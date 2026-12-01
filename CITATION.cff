@@ -6,6 +6,7 @@ authors:
   - alias: "sntntHb"
 version: "1.0.0"
 date-released: "2026-12-01"
+doi: "10.5281/zenodo.24716254"
 repository-code: "https://github.com/sntntHb/pauling-entropy-regular-lean4"
 license: "MIT"
 keywords:

@@ -1,5 +1,11 @@
 # Unconditional Validity of Pauling's Residual Entropy Estimate for Regular Simple Graphs (`ORB-PHYS-62`)
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24716254.svg)](https://doi.org/10.5281/zenodo.24716254)
+[![Unsolved Science PR #3422](https://img.shields.io/badge/unsolved--science-PR%20%233422-blue)](https://github.com/Okidoki9903/unsolved-science/pull/3422)
+
+- **Zenodo Archive (v1.0.0):** [https://doi.org/10.5281/zenodo.24716254](https://doi.org/10.5281/zenodo.24716254) ([Record 24716254](https://zenodo.org/records/24716254))
+- **Concept DOI (all versions):** [https://doi.org/10.5281/zenodo.24716253](https://doi.org/10.5281/zenodo.24716253)
+
 A **self-contained pure Lean 4 (`v4.36.0`) core formalization** and standalone mathematical paper resolving **ORB-PHYS-62** inside OpenProblemBench (`ARXC-30110`, [`arXiv:2610.11118v1`](https://arxiv.org/abs/2610.11118v1)): proving **Conjecture 1.1** of Hasheminezhad, Isaev, McKay, and Zhang ([`arXiv:2509.20671`](https://arxiv.org/abs/2509.20671)) **unconditionally** — without any assumptions on short trails, adjacency eigenvalues, girth, or Cartesian-product structure:
 
 $$0 \le \rho(G) - \widehat{\rho}(G) = O\!\left(\frac{\log d}{d^{1/14}}\right) = o(1) \qquad (d(n)\text{ even},\; d(n) \to \infty).$$
