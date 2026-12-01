@@ -1,0 +1,33 @@
+{
+  "title": "Unconditional Validity of Pauling's Residual Entropy Estimate for Regular Simple Graphs with Growing Degree: Proof in Lean 4",
+  "upload_type": "software",
+  "access_right": "open",
+  "description": "Unconditional resolution of OpenProblemBench ORB-PHYS-62 (ARXC-30110, arXiv:2610.11118v1; Hasheminezhad, Isaev, McKay, and Zhang 2025, arXiv:2509.20671, Conjecture 1.1; regular case of Isaev-McKay-Zhang Conjecture 2.2). Proves without any auxiliary hypotheses on short trails, eigenvalues, girth, or Cartesian products that every sequence of simple d-regular graphs on n vertices with even d -> infinity satisfies 0 <= rho(G) - rho_hat(G) = O(d^{-1/14} log d) -> 0. Combines the exact Eulerian-partition identity and Holder splitting at k = floor(d^{1/14}) with an unconditional potential-drop switching theorem stratifying inverse l-switchings by actual short-trail drop r = S_k(P) - S_k(P'), using universal simple-graph bounds for r <= 20 and a remaining-segments multigraph H_rem (max degree <= 2, spanning forest F >= (r-5)/2) enabling lossless BFS trail reconstruction for r >= 21. Core combinatorial, NNRat switching, forest-bound, Bernoulli, asymptotic ratio, and double-counting theorems are verified in pure Lean 4.36.0 core (PaulingEntropy.lean, 1,724 lines, 292 declarations audited to [propext, Classical.choice, Quot.sound] only, zero imports, zero sorry) and corroborated by 126 pure-stdlib Python verification checks (verify_all.py).",
+  "creators": [
+    {
+      "name": "sntntHb"
+    }
+  ],
+  "license": "MIT",
+  "keywords": [
+    "Eulerian orientations",
+    "Pauling entropy",
+    "six-vertex model",
+    "switching method",
+    "regular graphs",
+    "Lean 4",
+    "formal verification"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://arxiv.org/abs/2509.20671",
+      "relation": "references",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2610.11118v1",
+      "relation": "references",
+      "scheme": "url"
+    }
+  ]
+}

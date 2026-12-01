@@ -1,0 +1,74 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref,geometry}
+\geometry{margin=1in}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{Unconditional Validity of Pauling's Residual Entropy Estimate for Regular Simple Graphs with Growing Degree}
+\author{sntntHb}
+\date{December 1, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We resolve unconditionally Conjecture~1.1 of Hasheminezhad, Isaev, McKay, and Zhang (\texttt{arXiv:2509.20671}), which is also the regular special case of Conjecture~2.2 of Isaev, McKay, and Zhang (\emph{Ann.\ Inst.\ Henri Poincar\'e D}, 2025; OpenProblemBench \texttt{ORB-PHYS-62} / \texttt{ARXC-30110}). For every sequence $\{G(n)\}$ of finite simple $d(n)$-regular graphs on $n$ vertices with even degree $d(n) \to \infty$---without any hypotheses on short closed trails, adjacency eigenvalues, girth, or Cartesian-product structure---we prove
+\[
+0 \le \rho(G) - \widehat{\rho}(G) = O\!\left(\frac{\log d}{d^{1/14}}\right) = o(1),
+\]
+where $\rho(G) = \frac{1}{n}\log \mathrm{EO}(G)$ is the Eulerian-orientation residual entropy and $\widehat{\rho}(G) = \log\binom{d}{d/2} - \frac{d}{2}\log 2$ is Pauling's estimate. The proof combines the exact Eulerian-partition identity and H\"older splitting at vertex-count threshold $k = \lfloor d^{1/14}\rfloor$ with a new potential-drop switching argument that stratifies inverse $\ell$-switchings $P \to P'$ by the actual short-trail drop $r = S_k(P) - S_k(P')$: Range~1 ($r \le 20$) uses universal simple-graph bounds, while Range~2 ($r \ge 21$) shows that any destroyed short trails induce a non-self-loop multigraph $H_{\mathrm{rem}}$ of maximum degree at most $2$ on the $\ell$ edge-nodes of the switched trail $T$, yielding an acyclic forest $F^*$ of size $F \ge \lceil (r-5)/2\rceil \ge 8$ enabling lossless BFS trail reconstruction from $P'$. Core switching, tail-to-moment, $H_{\mathrm{rem}}$-forest, Bernoulli, asymptotic ratio, and double-counting theorems are verified in self-contained pure Lean~4 (\texttt{v4.36.0} core, $1{,}724$ lines, $292$ declarations, zero imports) and checked across $126$ exact combinatorial/rational tests in \texttt{verify\_all.py}.
+\end{abstract}
+
+\section{Eulerian Partitions, H\"older Splitting, and Long Trails}
+
+Let $G = (V, E)$ be a finite simple $d$-regular graph on $n$ vertices with even $d \ge 2$. Let $\mathcal{P}(G)$ be the set of all $((d-1)!!)^n$ Eulerian partitions (choices of a perfect matching of incident half-edges at each $v \in V$), and $\mathcal{T}(P)$ the induced set of undirected closed trails of $P \in \mathcal{P}(G)$. Since $G$ is simple, every closed trail has length at least $3$ and two distinct cyclic orientations. Double counting compatible pairs $(\vec{O}, P)$ gives $\mathrm{EO}(G)\,((d/2)!)^n = \sum_{P \in \mathcal{P}(G)} 2^{|\mathcal{T}(P)|}$ (\texttt{eo\_partition\_double\_counting}), hence
+\[
+\rho(G) - \widehat{\rho}(G) = \frac{1}{n}\log \mathbb{E}_{\mathbf{P} \sim \mathrm{Unif}(\mathcal{P}(G))}\!\left[2^{|\mathcal{T}(\mathbf{P})|}\right] \ge 0.
+\]
+
+Set $k = \lfloor d^{1/14}\rfloor$ and $L = \binom{k}{2} \le \frac{1}{2} d^{1/7}$, so $128 L^6 \le d$ and $4 L^2 \le d$ for large $d$. Partition $\mathcal{T}(\mathbf{P})$ into $S_k(\mathbf{P})$ (closed trails using at most $k$ distinct vertices, each of length $\ell \in \{3,\dots,L\}$ since $G$ is simple) and $L_k(\mathbf{P})$ (closed trails using $> k$ distinct vertices). By H\"older's inequality ($\frac{2}{7} + \frac{5}{7} = 1$),
+\[
+\mathbb{E}\!\left[2^{|\mathcal{T}(\mathbf{P})|}\right] \le \left(\mathbb{E}\!\left[2^{\frac{7}{2} L_k(\mathbf{P})}\right]\right)^{2/7} \left(\mathbb{E}\!\left[2^{\frac{7}{5} S_k(\mathbf{P})}\right]\right)^{5/7}.
+\]
+By the unconditional deferred-decisions excursion bound of \texttt{arXiv:2509.20671} (Lemmas~3.1--3.4), at any vertex subset $U \subseteq V$ of size $|U| = \lfloor n/k \rfloor$, the number $Y(U)$ of trails hitting $U$ satisfies $\mathbb{E}[e^{\lambda Y(U)}] \le (e d)^{(e^\lambda - 1)|U|/2}$ for every $\lambda > 0$, while a random $U$ hits any $>k$-vertex trail with probability $> \frac{1}{2}$ for large $d$. Hence every $P \in \mathcal{P}(G)$ admits $U$ of size $\lfloor n/k\rfloor$ with $L_k(P) \le 2 Y(U)$, so setting $\lambda = 7\log 2$ (where $2^{\frac{7}{2} L_k(P)} \le 2^{7 Y(U)} = e^{\lambda Y(U)}$ and $e^\lambda - 1 = 127$) yields
+\[
+\mathbb{E}\!\left[2^{\frac{7}{2} L_k(\mathbf{P})}\right] \le \sum_{|U|=\lfloor n/k\rfloor} \mathbb{E}\!\left[e^{\lambda Y(U)}\right] \le \binom{n}{\lfloor n/k\rfloor} (ed)^{\frac{127}{2}\lfloor n/k\rfloor} = \exp\!\left(O\!\left(\frac{n \log d}{d^{1/14}}\right)\right).
+\]
+
+\section{Stratified Potential-Drop Switchings on Short Trails}
+
+To bound $\mathbb{E}[2^{\frac{7}{5} S_k(\mathbf{P})}]$ unconditionally, partition $\mathcal{P}(G)$ by short-trail length vectors $\mathbf{m} = (m_3,\dots,m_L)$ with $m = \|\mathbf{m}\|_1 = S_k(P)$ into classes $\mathcal{C}(\mathbf{m})$ of size $N(\mathbf{m})$. An $\ell$-switching along $T \in \mathcal{T}(P)$ of length $\ell$ pairs each visit $i \in \mathbb{Z}/\ell\mathbb{Z}$ (with half-edges $\{h_i^-, h_i^+\}$ at $v_i$) with a distinct pair $\{f_i^-, f_i^+\}$ of $P$ at $v_i$, rewiring into $\{h_i^-, f_i^-\}$ and $\{h_i^+, f_i^+\}$. Whenever $m_\ell \ge m/L$, there are at least $a_\ell(\mathbf{m}) := \frac{m}{L}(d-2L)^\ell \ge \frac{m}{2L} d^\ell$ outgoing $\ell$-switchings (\texttt{bernoulli\_sub\_mul\_ge}).
+
+Let $\Gamma$ be the coloured directed multigraph on nonempty classes $\mathbf{m}$ with edge colours $\ell \in \{3,\dots,L\}$ recording realized drop transitions $r_e = m - m' \in [-2\ell, \ell+1]$ (at most $3\ell+2 \le 4L$ values of $r$). Set $\lambda_\ell(\mathbf{m}') = 1/L$, flow $s(e) = s'(e)/(4L\,b_\ell(\mathbf{m}', r_e))$, $\alpha(e) = 4L\,b_\ell(\mathbf{m}', r_e)/a_\ell(\mathbf{m})$, and $\hat{\alpha}(e) = L\,\alpha(e)$, where $b_\ell(\mathbf{m}', r)$ upper-bounds the number of inverse $\ell$-switchings landing in any fixed $P' \in \mathcal{C}(\mathbf{m}')$ with drop $r$. Set $M_0 := \lceil 2^{45} n L^3 / d \rceil = O(n d^{-4/7})$.
+
+\paragraph{Range 1 ($r \le 20$).}
+Choosing a rooted trail $(v_0, e_0, \dots, e_{\ell-1})$ in simple $G$ offers $n d^{\ell-1}$ choices (closing edge $e_{\ell-1}$ is uniquely determined by simplicity), and $(P', T)$ uniquely determines the inverse switching, so $b_\ell(\mathbf{m}', r) := n d^{\ell-1}$ gives $\hat{\alpha}(e) \le 4^{-20} \le 4^{-\max(0,r)}$ for all $m > M_0$ (\texttt{range1\_hatAlpha\_bound}).
+
+\paragraph{Range 2 ($r \ge 21$): Remaining-Segments Multigraph $H_{\mathrm{rem}}$.}
+When an $\ell$-switching $P \to P'$ satisfies $r = S_k(P) - S_k(P') \ge 21$, $T$ plus $s \ge r - 1 \ge 20$ edge-disjoint short trails $R_1, \dots, R_s \in \mathcal{T}(P)$ (each of length $\le L$) are destroyed. Untouched pairs of $P$ remain in $P'$, so each $R_j$ switches with $T$ at a proper non-empty visit subset $I_j \subsetneq \mathbb{Z}/\ell\mathbb{Z}$ (disjoint for distinct $j$). Labeling edge-nodes $e_0, \dots, e_{\ell-1}$ of $T$ by $\mathbb{Z}/\ell\mathbb{Z}$, each $I_j$ has a boundary index $a \in I_j$ with $a-1 \notin I_j$ (\texttt{exists\_boundary\_visit}); the intact $P'$-segment of $R_j$ starting at $(e_{a-1}, v_a) \in H(I_j)$ cannot terminate on the same edge-node $a-1$ because the other half-edge $(e_{a-1}, v_{a-1}) \notin H(I_j)$, creating at least one non-self-loop edge in the segment multigraph $H_{\mathrm{rem}}$ on $\mathbb{Z}/\ell\mathbb{Z}$ (\texttt{exists\_non\_loop\_segment}). Thus $|E(H_{\mathrm{rem}})| \ge s$ and $\max_v \deg_{H_{\mathrm{rem}}}(v) \le 2$. A maximal greedy forest $F_{\mathrm{tree}} \subseteq H_{\mathrm{rem}}$ satisfies $|E(H_{\mathrm{rem}})| \le 2|F_{\mathrm{tree}}|$ (\texttt{deg\_le\_two\_forest\_bound}); deleting edge-node $\ell - 1$ removes at most $2$ edges (\texttt{deleteVertex\_forest\_bound}), leaving an acyclic forest $F^*$ on $\{0,\dots,\ell-2\}$ of size $F \ge \lceil s/2\rceil - 2 \ge \lceil (r-5)/2\rceil \ge 8$.
+
+To decode $T$ losslessly from $P'$ along $0,\dots,\ell-2$: each edge-node not in a non-root forest edge (the roots and unspanned singletons) is chosen in $n d^{\ell-1-F}$ ways, while for each connected component tree $C$ of $F^*$ rooted at $\min C$, BFS decodes $C$ along intact $P'$-segments in $L$ steps. Because $\max_v \deg_{F^*}(v) \le 2$, each root $r_a$ has child count $k(r_a) \in \{1,2\}$ ($2$ choices) and each non-root node has $1$ parent already traversed and thus child count $k(u) \in \{0,1\}$ ($2$ choices), giving at most $2^t \cdot 2^F \le 4^F$ BFS child-count sequences for a $t$-component forest ($t \le F$). Encoding the $t$ root positions ($\le L^F$) and per-edge $(c, \text{half-edge of } e_p, \text{step} \le L, \text{dir bit})$ ($4L^2$ per edge) gives $(16 L^3)^F$, and edge $\ell-1$ is uniquely fixed by simplicity. Summing geometrically over $t \le L$ and $F \ge F_{\min} := \lceil (r-5)/2\rceil$ yields $b_\ell(\mathbf{m}', r) := 2 n d^{\ell-1-F_{\min}} L^2 (16 L^3)^{F_{\min}}$, forcing $\hat{\alpha}(e) \le 4^{-r}$ for $128 L^6 \le d$ and $m > M_0$ (\texttt{range2\_hatAlpha\_bound}).
+
+\section{Tail-to-Moment Bound and Conclusion}
+
+Applying the potential-drop switching theorem (\texttt{switching\_potential\_theorem}) with $q = B_Y = 1/4$ on $Y = \{\mathbf{m} : m > M\}$ and $Z = \{\mathbf{m} : m \le M_0\}$ gives $\Pr(S_k(\mathbf{P}) > M) \le 2 \cdot 4^{-(M - M_0)}$ for every integer $M \ge M_0$. Setting $w = 27/10 > 2^{7/5}$ (verified exactly by $2^7 \cdot 10^5 = 12{,}800{,}000 < 14{,}348{,}907 = 27^5$, \texttt{two\_pow\_seven\_fifths\_le}) gives $w q = 27/40 < 1$, and exact tail-to-moment summation (\texttt{sum\_cnt\_tail\_bound}, \texttt{w27\_q4\_geom\_constant}) yields
+\[
+\mathbb{E}\!\left[2^{\frac{7}{5} S_k(\mathbf{P})}\right] \le \mathbb{E}\!\left[\left(\frac{27}{10}\right)^{S_k(\mathbf{P})}\right] \le 23 \left(\frac{27}{10}\right)^{M_0} = \exp\bigl(O(n d^{-4/7})\bigr).
+\]
+Substituting both bounds into H\"older's inequality yields $0 \le \rho(G) - \widehat{\rho}(G) = O(d^{-1/14}\log d) = o(1)$. All rational switching, forest, Bernoulli, asymptotic ratio, and finite double-counting theorems are verified in \texttt{PaulingEntropy.lean} ($1{,}724$ lines, $292$ declarations, pure Lean~4 \texttt{v4.36.0} core, zero imports, zero \texttt{sorry}) and tested across $126$ Python checks in \texttt{verify\_all.py}.
+
+\begin{thebibliography}{9}
+\bibitem{HIMZ2025} M. Hasheminezhad, M. Isaev, B. D. McKay, and R.-R. Zhang, \emph{On Pauling's residual entropy estimate for regular graphs with growing degree}, \texttt{arXiv:2509.20671} (2025).
+\bibitem{IMZ2025} M. Isaev, B. D. McKay, and R.-R. Zhang, \emph{Correlation between residual entropy and spanning tree entropy of ice-type models on graphs}, Ann.\ Inst.\ Henri Poincar\'e D (2025), \texttt{arXiv:2409.04989}.
+\end{thebibliography}
+
+\end{document}

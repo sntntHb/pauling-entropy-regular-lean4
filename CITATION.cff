@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use this Lean 4 formalization, paper, or verification suite, please cite it using these metadata."
+title: "Unconditional Validity of Pauling's Residual Entropy Estimate for Regular Simple Graphs with Growing Degree: Proof in Lean 4"
+type: software
+authors:
+  - alias: "sntntHb"
+version: "1.0.0"
+date-released: "2026-12-01"
+repository-code: "https://github.com/sntntHb/pauling-entropy-regular-lean4"
+license: "MIT"
+keywords:
+  - "Eulerian orientations"
+  - "Pauling entropy"
+  - "switching method"
+  - "regular graphs"
+  - "Lean 4"
+  - "formal verification"
